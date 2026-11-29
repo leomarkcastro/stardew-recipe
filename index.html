@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stardew Valley</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Primary">
+      <div class="site-nav-inner">
+        <button type="button" class="brand" data-action="route" data-id="home">
+          <span class="brand-name">Stardew Valley</span>
+        </button>
+        <div class="nav-tabs" role="tablist" aria-label="Trackers">
+          <button type="button" role="tab" data-action="route" data-id="home" id="nav-home" aria-selected="true">
+            Home
+          </button>
+          <button type="button" role="tab" data-action="route" data-id="cook" id="nav-cook" aria-selected="false">
+            Cooking <span class="tab-count" id="nav-cook-count"></span>
+          </button>
+          <button type="button" role="tab" data-action="route" data-id="craft" id="nav-craft" aria-selected="false">
+            Crafting <span class="tab-count" id="nav-craft-count"></span>
+          </button>
+          <button type="button" role="tab" data-action="route" data-id="friendship" id="nav-friendship" aria-selected="false">
+            Friendship <span class="tab-count" id="nav-friendship-count"></span>
+          </button>
+        </div>
+        <div class="header-tools">
+          <button type="button" data-action="export" class="text-button">Export</button>
+          <button type="button" data-action="import" class="text-button">Import</button>
+          <button type="button" data-action="reset" class="text-button">Reset</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+        </div>
+      </div>
+    </nav>
+
+    <header id="tracker-header" class="top" hidden>
+      <div class="title-block">
+        <h1 id="page-title"></h1>
+      </div>
+      <div class="header-controls">
+        <div class="view-toggle" role="group" aria-label="View" id="view-toggle">
+          <button type="button" data-action="view" data-id="primary" id="view-primary" aria-pressed="true"></button>
+          <button type="button" data-action="view" data-id="secondary" id="view-secondary" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="summary-block">
+        <p id="summary" class="summary"></p>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="reset-dialog" class="dialog-backdrop" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+        <h2 id="reset-title">Reset progress?</h2>
+        <p id="reset-lead"></p>
+        <div class="dialog-actions">
+          <button type="button" class="action danger" data-action="reset-mode" id="reset-mode-btn"></button>
+          <button type="button" class="action danger" data-action="reset-all">Reset all 3 trackers</button>
+          <button type="button" class="action undo" data-action="reset-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="import-dialog" class="dialog-backdrop" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="import-title">
+        <h2 id="import-title">Import progress?</h2>
+        <p id="import-lead"></p>
+        <div class="dialog-actions">
+          <button type="button" class="action collect" data-action="import-confirm">Replace progress</button>
+          <button type="button" class="action undo" data-action="import-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main"></main>
+
+    <script src="data/ingredients.js"></script>
+    <script src="data/recipes.js"></script>
+    <script src="data/craft-materials.js"></script>
+    <script src="data/craftables.js"></script>
+    <script src="data/villagers.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
